@@ -1,0 +1,614 @@
+/* =========================================================
+   Global Setup
+   ========================================================= */
+@import "tailwindcss";
+
+/* CSS Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-color: #202020;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.7);
+  --muted-2: rgba(255, 255, 255, 0.5);
+  --brand: #3a4ed5;
+  --accent: #2e86c1;
+  --card-grad: linear-gradient(71deg, #080509, #1a171c, #080509);
+  --shadow-soft: rgba(255, 255, 255, 0.1) 0px 48px 100px 0px;
+  --shadow-header: rgba(255, 255, 255, 0.3) 0px 10px 10px -10px;
+}
+
+html {
+  font-size: 62.5%;
+  font-family: "Urbanist", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #000;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fluid typography */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  color: var(--text);
+  line-height: 1.15;
+}
+
+h1 { font-size: clamp(2.8rem, 5vw, 4.8rem); }
+h2 { font-size: clamp(2.4rem, 4vw, 3.6rem); }
+h3 { font-size: clamp(2rem, 3vw, 2.8rem); }
+h4 { font-size: clamp(1.8rem, 2.4vw, 2.2rem); }
+h5 { font-size: clamp(1.6rem, 2vw, 1.9rem); }
+
+p,
+li,
+a,
+button {
+  font-size: clamp(1.5rem, 1.6vw, 1.7rem);
+  letter-spacing: 0.1rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+li { list-style: none; }
+
+/* Links */
+a {
+  color: #000;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+a:hover,
+a:focus-visible {
+  color: var(--accent);
+  outline: none;
+}
+
+/* Buttons */
+button {
+  display: inline-flex;
+  gap: 1.2rem;
+  align-items: center;
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  padding: 0.8rem 2.2rem;
+  text-align: center;
+  outline: none;
+  border: 1px solid rgba(255, 255, 255, 0.2); /* fixed */
+  background: var(--bg-color);
+  color: var(--text);
+  border-radius: 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  margin-top: 1.6rem;
+}
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+  background: #1a1a1a;
+}
+button:active { transform: translateY(0); }
+
+/* =========================================================
+   Layout Utilities
+   ========================================================= */
+.container {
+  max-width: 140rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+}
+
+.grid { display: grid; gap: 2.4rem; }
+
+.grid-two-cols { grid-template-columns: repeat(2, 1fr); }
+.grid-three-cols { grid-template-columns: repeat(3, 1fr); }
+.grid-four-cols { grid-template-columns: repeat(4, 1fr); }
+
+/* Responsive grid collapse */
+@media (max-width: 1200px) {
+  .grid-four-cols { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 980px) {
+  .grid-four-cols { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .grid-two-cols,
+  .grid-three-cols,
+  .grid-four-cols { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   Header & Navigation
+   ========================================================= */
+header {
+  height: 10rem;
+  width: 100%;
+  background-color: var(--bg-color);
+  box-shadow: var(--shadow-header);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+header .container { height: 100%; }
+
+.navbar-grid {
+  display: flex;
+  /* grid-template-columns: 0.5fr 1fr; */
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 3.2rem;
+  gap: 1.6rem;
+}
+
+nav ul {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: clamp(1.6rem, 2.2vw, 3.2rem);
+}
+nav ul li a { color: var(--text); }
+
+/* Desktop vs Mobile Menus */
+.menu-web { display: flex; }
+.ham-menu { display: none; margin-left: auto; }
+
+/* Mobile menu panel (hidden by default) */
+.menu-mobile {
+  display: none;
+  position: absolute;
+  top: 10rem;
+  left: 0;
+  width: 100%;
+  background-color: #0d1212;
+  box-shadow: rgba(255, 252, 252, 0.25) 0px 14px 28px;
+  z-index: 60;
+}
+
+.menu-mobile ul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.2rem 0;
+  gap: 1.6rem;
+}
+.menu-mobile ul li:first-child { margin-top: 0.4rem; }
+.menu-mobile ul li:last-child { margin-bottom: 0.4rem; }
+
+@media (max-width: 768px) {
+  .menu-web { display: none; }
+  .ham-menu { display: flex; justify-content: flex-end; }
+  .menu-mobile { display: flex; flex-direction: column; }
+}
+
+/* =========================================================
+   Hero Section
+   ========================================================= */
+.hero-section .container {
+  padding: 3.2rem;
+  margin: 9rem auto;
+  gap: clamp(2.4rem, 4vw, 6.4rem);
+  background-color: #000;
+}
+
+.paragraph { margin: 3.2rem 0; }
+
+.heading-xl {
+  font-weight: 700;
+  letter-spacing: -0.06rem;
+  font-size: clamp(3.2rem, 6vw, 5.2rem);
+  line-height: 1.15;
+}
+
+.hero-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.container .banner-image {
+  width: 100%;
+  max-width: 64rem;
+  height: auto;
+}
+
+@media (max-width: 990px) {
+  .hero-content { order: 1; text-align: center; }
+  .container .banner-image { width: 80%; order: 0; }
+}
+
+/* =========================================================
+   About / Gradient Cards
+   ========================================================= */
+.section-about { margin: 0 auto 9rem auto; }
+
+.gradient-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3.2rem;
+}
+@media (max-width: 991px) {
+  .gradient-cards {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+.container-title {
+  text-align: center;
+  margin-bottom: 4rem;
+  font-size: clamp(2.4rem, 4.2vw, 4rem);
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.card {
+  max-width: 55rem;
+  width: 100%;
+  margin-inline: auto;
+  border: 0;
+}
+
+.container-card {
+  position: relative;
+  border: 2px solid transparent;
+  background: var(--card-grad);
+  background-clip: padding-box;
+  border-radius: 2.8rem;
+  padding: clamp(1.6rem, 2.8vw, 4rem);
+}
+
+/* Gradient borders */
+.bg-green-box,
+.bg-white-box,
+.bg-yellow-box,
+.bg-blue-box { position: relative; }
+
+.bg-green-box::after,
+.bg-white-box::after,
+.bg-yellow-box::after,
+.bg-blue-box::after {
+  position: absolute;
+  content: "";
+  inset: -1px;
+  z-index: -1;
+  border-radius: 2.8rem;
+}
+
+.card-title {
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-size: clamp(2rem, 2.6vw, 2.8rem);
+  padding-bottom: 0.8rem;
+}
+
+.card-description {
+  font-weight: 600;
+  line-height: 1.9;
+  color: var(--muted-2);
+  font-size: clamp(1.4rem, 1.6vw, 1.6rem);
+  max-width: 70ch;
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+ul { margin: 0; padding: 0; }
+
+.footer-section {
+  background: #151414;
+  position: relative;
+  margin-top: 6.4rem;
+}
+
+.footer-contact {
+  min-height: 10rem;
+  display: flex;
+  gap: 2.4rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-contact .icon {
+  color: var(--brand);
+  font-size: clamp(2.4rem, 3.6vw, 3.6rem);
+}
+
+.footer-contact-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.footer-contact-text p { font-size: 1.5rem; color: #757575; }
+.footer-contact-text p:first-child { font-size: 1.7rem; font-weight: 700; color: #fff; }
+
+.footer-menu ul {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-menu li { display: inline-block; }
+.footer-menu li a {
+  font-size: 1.4rem;
+  color: #878787;
+  transition: color 0.2s ease;
+}
+.footer-menu li:hover a { color: var(--brand); }
+
+.copyright-area {
+  background: var(--bg-color);
+  padding: 2.5rem 0;
+  margin-top: 2.4rem;
+}
+.copyright-text p {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #878787;
+}
+.copyright-text p a {
+  color: var(--brand);
+  margin-left: 0.6rem;
+}
+
+/* Footer responsive alignment */
+@media (max-width: 768px) {
+  .footer-contact { justify-content: center; text-align: center; }
+  .footer-menu ul { justify-content: center; }
+}
+
+/* =========================================================
+   Country Cards & Lists
+   ========================================================= */
+.country-card { margin-top: 3.2rem; }
+
+.country-section {
+  margin: 6.4rem auto 9.6rem auto;
+}
+.country-section .grid {
+  gap: 3.2rem;
+  max-width: 132rem;
+  margin: auto;
+}
+.country-section img {
+  width: 100%;
+  max-width: 50rem;
+  height: clamp(14rem, 20vw, 16rem);
+  object-fit: cover;
+  border-radius: 1.2rem;
+}
+
+/* Individual country details */
+.country-details-card {
+  max-width: 100%;
+  margin: 6.4rem auto;
+  box-shadow: var(--shadow-soft);
+}
+.country-details-card .container-card .grid { align-items: center; }
+
+.country-details-card .container-card img {
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin-bottom: 0;
+  justify-self: center;
+  align-items: center;
+  box-shadow: var(--shadow-soft);
+  border-radius: 1.2rem;
+}
+
+.country-details-card .infoContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2.0rem;
+}
+
+.country-details-card .country-card-backBtn {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2.4rem;
+}
+
+@media (max-width: 960px) {
+  .country-details-card .container-card .grid { gap: 2.4rem; }
+  .country-details-card .country-card-backBtn { justify-content: center; }
+}
+
+/* =========================================================
+   Search & Filter Bar
+   ========================================================= */
+.section-searchFilter {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  justify-content: space-between;
+  margin-bottom: 3.2rem;
+  flex-wrap: wrap;
+}
+
+.section-searchFilter .container-card {
+  padding: 0.8rem 2.4rem;
+  background: var(--card-grad);
+}
+
+.section-searchFilter input {
+  font-family: "Urbanist", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.1rem;
+  text-transform: capitalize;
+  color: rgba(255, 255, 255, 0.9);
+  border: 0.05rem solid #fff;
+  background: var(--card-grad);
+  padding: 0.8rem 1.2rem;
+  border-radius: 3rem;
+  min-width: 22rem;
+}
+
+.section-searchFilter .select-section {
+  background: var(--card-grad);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 0.6rem 2.4rem;
+  border-radius: 5rem;
+  font-family: "Urbanist", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.1rem;
+  text-transform: capitalize;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.section-searchFilter .select-section option {
+  background: var(--card-grad);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 0.6rem 2.4rem;
+  border-radius: 5rem;
+}
+
+.section-searchFilter .select-section > option {
+  background-color: #080509;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 0.6rem 2.4rem;
+  border-radius: 5rem;
+  margin-top: 1rem;
+}
+
+::placeholder {
+  font-size: 1.6rem;
+  letter-spacing: 0.1rem;
+  text-transform: capitalize;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 768px) {
+  .section-searchFilter {
+    justify-content: center;
+    flex-direction: column;
+  }
+  .section-searchFilter input { width: 100%; }
+}
+
+/* =========================================================
+   Contact Page
+   ========================================================= */
+.section-contact {
+  margin: 9.6rem auto;
+}
+.section-contact hr {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.contact-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 0 1.6rem;
+}
+
+.contact-wrapper form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  width: 100%;
+  max-width: 48rem;
+}
+
+.contact-wrapper form input,
+.contact-wrapper form textarea {
+  font-family: "Urbanist", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background-color: #000;
+  font-size: 1.6rem;
+  color: #fff;
+  outline: none;
+  border: 0.1rem solid rgba(255, 255, 255, 0.4);
+  padding: 1.2rem 1.6rem;
+  border-radius: 0.6rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.contact-wrapper form input:focus,
+.contact-wrapper form textarea:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(58, 78, 213, 0.25);
+}
+
+/* =========================================================
+   Responsive Helpers (Extra)
+   ========================================================= */
+@media (max-width: 1320px) {
+  .container { padding: 0 2rem; }
+}
+@media (max-width: 990px) {
+  .container { padding: 0 1.6rem; }
+}
+@media (max-width: 560px) {
+  .container { padding: 0 1.2rem; }
+  .country-section img { max-width: 100%; }
+}
+
+/* =========================================================
+   Loader
+   ========================================================= */
+/* HTML: <div class="loader"></div> */
+.loader {
+  width: 50px;
+  padding: 8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #25b09b;
+  --_m: conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
+  -webkit-mask: var(--_m);
+  mask: var(--_m);
+  -webkit-mask-composite: source-out;
+  mask-composite: subtract;
+  animation: l3 1s infinite linear;
+}
+@keyframes l3 { to { transform: rotate(1turn); } }
+
+.loader-section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =========================================================
+   Accessibility Touch-ups
+   ========================================================= */
+:focus-visible {
+  outline: 3px dashed rgba(58, 78, 213, 0.6);
+  outline-offset: 3px;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* Prevent overly long words from breaking layout */
+p, li, a, button, .card-description, .container {
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Smooth card hover for lists (optional) */
+.card,
+.container-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover .container-card {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+}
